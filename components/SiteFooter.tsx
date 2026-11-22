@@ -96,6 +96,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="text-sm text-foreground-muted hover:text-accent">
+                  Blog & Safety Tips
+                </Link>
+              </li>
+              <li>
                 <Link href="/faq" className="text-sm text-foreground-muted hover:text-accent">
                   FAQ
                 </Link>

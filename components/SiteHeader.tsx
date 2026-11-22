@@ -7,6 +7,7 @@ const navLinks = [
   { href: "/fleets", label: "Fleet & Commercial" },
   { href: "/caravan", label: "Caravan & RV" },
   { href: "/transition-adapters", label: "Transition Adapters" },
+  { href: "/blog", label: "Blog" },
   { href: "/areas", label: "Coverage" },
   { href: "/contact", label: "Contact" },
 ];

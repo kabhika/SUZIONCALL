@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig, areaPages } from "@/site.config";
+import { getBlogPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.brand.url;
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/fleets",
     "/caravan",
     "/transition-adapters",
+    "/blog",
     "/guides/suzi-cable",
     "/guides/trailer-lights-not-working",
     "/areas",
@@ -34,5 +36,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...entries, ...areaEntries];
+  const blogEntries: MetadataRoute.Sitemap = getBlogPosts().map((post) => ({
+    url: `${base}/blog/${post.slug}`,
+    lastModified: post.updated ? new Date(`${post.updated}T00:00:00+11:00`) : now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...entries, ...areaEntries, ...blogEntries];
 }
