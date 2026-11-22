@@ -10,14 +10,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00+11:00`).toLocaleDateString("en-AU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
-
 export default function BlogIndexPage() {
   const posts = getBlogPosts();
 
@@ -38,8 +30,6 @@ export default function BlogIndexPage() {
               <span className="font-semibold uppercase tracking-wide text-accent">
                 {post.category}
               </span>
-              <span aria-hidden>·</span>
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span aria-hidden>·</span>
               <span>{post.readingMinutes} min read</span>
             </div>

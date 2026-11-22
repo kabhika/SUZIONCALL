@@ -31,14 +31,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00+11:00`).toLocaleDateString("en-AU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
-
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getBlogPost(slug);
@@ -89,8 +81,6 @@ export default async function BlogPostPage({ params }: Props) {
           <span className="font-semibold uppercase tracking-wide text-accent">
             {post.category}
           </span>
-          <span aria-hidden>·</span>
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span aria-hidden>·</span>
           <span>{post.readingMinutes} min read</span>
         </div>
