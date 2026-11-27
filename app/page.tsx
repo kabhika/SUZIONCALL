@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { ProductGallery } from "@/components/ProductGallery";
 import { siteConfig } from "@/site.config";
@@ -40,29 +41,53 @@ export default function Home() {
     <div>
       <JsonLd data={serviceJsonLd} />
 
-      <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-surface to-background">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_1fr]">
-          <div>
-          <span className="text-sm font-semibold uppercase tracking-wide text-accent">
-            {siteConfig.hub.displayLocation} · Sydney Metro & Beyond
+      <section className="relative isolate flex min-h-[620px] items-center justify-center overflow-hidden border-b border-border-subtle bg-[#07111e] sm:min-h-[680px]">
+        <Image
+          src="/hero-twilight-highway.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[76%_center] sm:object-[62%_center]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#07111e]/25 via-[#07111e]/20 to-[#07111e]/65"
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 py-24 text-center sm:px-6">
+          <span className="rounded-full border border-white/20 bg-[#081321]/45 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/90 shadow-lg sm:text-sm">
+            24/7 Emergency Suzi Cable Delivery � Sydney-Wide
           </span>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-foreground sm:text-5xl">
+          <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl">
             Suzi Cable Down? We Deliver the Fix to You.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-foreground-muted">
-            Grounded trailer, trailer lights out, or EBS coil fault. We dispatch the correct
-            replacement Suzi cable or connector to your breakdown location or depot, with
-            optional professional installation.
+          <p className="mt-6 max-w-3xl text-base leading-7 text-white/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)] sm:text-xl sm:leading-8">
+            Grounded trailer, trailer lights out, or EBS coil fault. We deliver the right replacement cable or connector to your breakdown location, with optional professional installation.
           </p>
-          <EmergencyCTAGroup className="mt-8 flex-wrap" />
-          <p className="mt-4 text-xs text-foreground-muted">
-            Fleet, caravan, camper trailer, and horse float electrical connections. Call or
-            WhatsApp for the fastest response.
+          <EmergencyCTAGroup className="mt-8 w-full justify-center sm:w-auto" />
+          <p className="mt-5 max-w-2xl text-sm text-white/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+            For trucks, fleets, caravans, camper trailers, and horse floats. Call or WhatsApp and we will confirm the connection before dispatch.
           </p>
-          <a href="#cable-gallery" className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">Explore cables & connections ↓</a>
-          </div>
-          <HeroCarousel />
+          <a
+            href="#cable-gallery"
+            className="mt-5 inline-flex min-h-11 items-center font-semibold text-white underline decoration-accent underline-offset-4 transition hover:text-accent"
+          >
+            Explore cables and connections
+          </a>
         </div>
+      </section>
+
+      <section aria-labelledby="cable-range-heading" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-accent">The right connection, delivered</p>
+          <h2 id="cable-range-heading" className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">
+            Explore our cable range
+          </h2>
+          <p className="mt-4 max-w-xl leading-7 text-foreground-muted">
+            Browse common cable and connector types. We confirm the correct fit for your truck and trailer before dispatch.
+          </p>
+        </div>
+        <HeroCarousel />
       </section>
 
       <HowItWorks />
