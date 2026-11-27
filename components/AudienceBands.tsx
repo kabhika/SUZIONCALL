@@ -8,7 +8,7 @@ export function AudienceBands() {
           Built for Two Kinds of Breakdown
         </h2>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div data-scroll-stagger className="mt-10 grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col rounded-lg border border-border-subtle bg-surface-raised p-8">
             <span className="text-sm font-semibold uppercase tracking-wide text-accent">
               Fleet & Commercial
@@ -52,3 +52,4 @@ export function AudienceBands() {
     </section>
   );
 }
+

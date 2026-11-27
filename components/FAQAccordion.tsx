@@ -23,7 +23,7 @@ export function FAQAccordion({ items = faqs }: { items?: typeof faqs }) {
           Frequently Asked Questions
         </h2>
 
-        <dl className="mt-8 space-y-4">
+        <dl data-scroll-stagger className="mt-8 space-y-4">
           {items.map((item) => (
             <div key={item.question} className="rounded-lg border border-border-subtle bg-surface-raised p-6">
               <dt className="text-base font-semibold text-foreground">{item.question}</dt>
@@ -35,3 +35,4 @@ export function FAQAccordion({ items = faqs }: { items?: typeof faqs }) {
     </section>
   );
 }
+

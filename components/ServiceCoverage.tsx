@@ -12,7 +12,7 @@ export function ServiceCoverage() {
         Outside the metro area? Call us. If we can get a cable to you, we will.
       </p>
 
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div data-scroll-stagger className="mt-8 flex flex-wrap gap-2">
         {areaPages.map((area) => (
           <Link
             key={area.slug}
@@ -32,3 +32,4 @@ export function ServiceCoverage() {
     </section>
   );
 }
+

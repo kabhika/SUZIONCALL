@@ -81,7 +81,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-scroll-reveal aria-labelledby="cable-range-heading" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr]">
+      <section data-scroll-reveal data-scroll-stagger aria-labelledby="cable-range-heading" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-accent">The right connection, delivered</p>
           <h2 id="cable-range-heading" className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">

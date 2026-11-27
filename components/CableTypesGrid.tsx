@@ -10,7 +10,7 @@ export function CableTypesGrid() {
         Trade-grade Suzi cables, coils, and connectors for commercial and recreational trailers.
       </p>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div data-scroll-stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cableCategories.map((cat) => (
           <div key={cat.slug} className="rounded-lg border border-border-subtle bg-surface p-6">
             <div className="flex items-start justify-between gap-2">
@@ -28,3 +28,4 @@ export function CableTypesGrid() {
     </section>
   );
 }
+

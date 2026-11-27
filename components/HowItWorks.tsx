@@ -33,7 +33,7 @@ export function HowItWorks() {
         From a dead cable to back on the road, four steps.
       </p>
 
-      <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ol data-scroll-stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step) => (
           <li
             key={step.number}
@@ -48,3 +48,4 @@ export function HowItWorks() {
     </section>
   );
 }
+

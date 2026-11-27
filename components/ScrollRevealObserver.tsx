@@ -2,6 +2,30 @@
 
 import { useEffect } from "react";
 
+function getStaggerGroups(target: HTMLElement) {
+  const nestedGroups = Array.from(
+    target.querySelectorAll<HTMLElement>("[data-scroll-stagger]")
+  );
+
+  return target.matches("[data-scroll-stagger]")
+    ? [target, ...nestedGroups]
+    : nestedGroups;
+}
+
+function setStaggeredItems(target: HTMLElement, state: "waiting" | "visible") {
+  for (const group of getStaggerGroups(target)) {
+    Array.from(group.children).forEach((child, index) => {
+      if (!(child instanceof HTMLElement)) return;
+
+      child.dataset.scrollRevealItemState = state;
+      child.style.setProperty(
+        "--scroll-reveal-delay",
+        `${Math.min(index, 4) * 55}ms`
+      );
+    });
+  }
+}
+
 export function ScrollRevealObserver() {
   useEffect(() => {
     if (
@@ -23,6 +47,7 @@ export function ScrollRevealObserver() {
       const bounds = target.getBoundingClientRect();
       const alreadyVisible = bounds.top < window.innerHeight - 48 && bounds.bottom > 0;
       target.dataset.scrollRevealState = alreadyVisible ? "visible" : "waiting";
+      setStaggeredItems(target, alreadyVisible ? "visible" : "waiting");
     }
 
     root.dataset.scrollRevealReady = "true";
@@ -32,7 +57,9 @@ export function ScrollRevealObserver() {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
 
-          (entry.target as HTMLElement).dataset.scrollRevealState = "visible";
+          const target = entry.target as HTMLElement;
+          target.dataset.scrollRevealState = "visible";
+          setStaggeredItems(target, "visible");
           currentObserver.unobserve(entry.target);
         }
       },
@@ -52,7 +79,16 @@ export function ScrollRevealObserver() {
       window.cancelAnimationFrame(motionFrame);
       delete root.dataset.scrollRevealReady;
       delete root.dataset.scrollRevealMotion;
-      for (const target of targets) delete target.dataset.scrollRevealState;
+      for (const target of targets) {
+        delete target.dataset.scrollRevealState;
+        for (const group of getStaggerGroups(target)) {
+          for (const child of Array.from(group.children)) {
+            if (!(child instanceof HTMLElement)) continue;
+            delete child.dataset.scrollRevealItemState;
+            child.style.removeProperty("--scroll-reveal-delay");
+          }
+        }
+      }
     };
   }, []);
 
