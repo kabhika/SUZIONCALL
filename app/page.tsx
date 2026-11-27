@@ -14,6 +14,7 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { FleetCTA } from "@/components/FleetCTA";
 import { BookingForm } from "@/components/BookingForm";
 import { JsonLd } from "@/components/JsonLd";
+import { ScrollRevealObserver } from "@/components/ScrollRevealObserver";
 
 export const metadata: Metadata = {
   title: "Emergency Suzi Cable Replacement Sydney",
@@ -40,6 +41,7 @@ export default function Home() {
   return (
     <div>
       <JsonLd data={serviceJsonLd} />
+      <ScrollRevealObserver />
 
       <section className="relative border-b border-border-subtle bg-[#07111e]">
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#07111e] xl:aspect-[2.15/1]">
@@ -79,7 +81,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="cable-range-heading" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr]">
+      <section data-scroll-reveal aria-labelledby="cable-range-heading" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-accent">The right connection, delivered</p>
           <h2 id="cable-range-heading" className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">
@@ -92,16 +94,32 @@ export default function Home() {
         <HeroCarousel />
       </section>
 
-      <HowItWorks />
-      <ProductGallery />
-      <AudienceBands />
-      <CableTypesGrid />
-      <DeliveryTiers />
-      <TrustStrip />
-      <ServiceCoverage />
-      <FleetCTA />
+      <div data-scroll-reveal>
+        <HowItWorks />
+      </div>
+      <div data-scroll-reveal>
+        <ProductGallery />
+      </div>
+      <div data-scroll-reveal>
+        <AudienceBands />
+      </div>
+      <div data-scroll-reveal>
+        <CableTypesGrid />
+      </div>
+      <div data-scroll-reveal>
+        <DeliveryTiers />
+      </div>
+      <div data-scroll-reveal>
+        <TrustStrip />
+      </div>
+      <div data-scroll-reveal>
+        <ServiceCoverage />
+      </div>
+      <div data-scroll-reveal>
+        <FleetCTA />
+      </div>
 
-      <section aria-labelledby="booking-heading" className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+      <section data-scroll-reveal aria-labelledby="booking-heading" className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
         <h2 id="booking-heading" className="text-2xl font-bold text-foreground sm:text-3xl">
           Request a Callback
         </h2>
@@ -114,7 +132,9 @@ export default function Home() {
         </div>
       </section>
 
-      <FAQAccordion />
+      <div data-scroll-reveal>
+        <FAQAccordion />
+      </div>
     </div>
   );
 }

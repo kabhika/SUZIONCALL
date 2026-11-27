@@ -200,3 +200,28 @@ body {
   }
 }
 
+html[data-scroll-reveal-ready="true"] [data-scroll-reveal] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html[data-scroll-reveal-ready="true"] [data-scroll-reveal-state="waiting"] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+html[data-scroll-reveal-motion="true"] [data-scroll-reveal] {
+  transition:
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-scroll-reveal-ready="true"] [data-scroll-reveal],
+  html[data-scroll-reveal-ready="true"] [data-scroll-reveal-state="waiting"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
