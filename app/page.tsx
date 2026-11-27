@@ -42,14 +42,14 @@ export default function Home() {
       <JsonLd data={serviceJsonLd} />
 
       <section className="relative border-b border-border-subtle bg-[#07111e]">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#07111e]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#07111e] xl:aspect-[2.15/1]">
           <Image
             src="/hero-twilight-highway.png"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-contain object-center"
+            className="object-contain object-center xl:object-cover xl:object-[center_56%]"
           />
           <div
             aria-hidden="true"
@@ -118,3 +118,4 @@ export default function Home() {
     </div>
   );
 }
+
