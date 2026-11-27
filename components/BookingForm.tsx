@@ -91,13 +91,16 @@ export function BookingForm() {
       <div className="rounded-lg border border-border-subtle bg-surface p-8 text-center">
         <h3 className="text-xl font-bold text-foreground">Request Received</h3>
         <p className="mt-2 text-foreground-muted">We will call you shortly.</p>
-        <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:flex-row">
-          <a
-            href={telHref(siteConfig.contact.primaryPhone.e164)}
-            className="tap-target flex flex-1 items-center justify-center rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground"
-          >
-            Call {siteConfig.contact.primaryPhone.display}
-          </a>
+        <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3">
+          <div className="tap-target flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-accent px-3 py-3 text-sm font-semibold text-accent-foreground">
+            <a href={telHref(siteConfig.contact.primaryPhone.e164)} className="hover:underline">
+              Call {siteConfig.contact.primaryPhone.display}
+            </a>
+            <span aria-hidden="true">/</span>
+            <a href={telHref(siteConfig.contact.secondaryPhone.e164)} className="hover:underline">
+              {siteConfig.contact.secondaryPhone.display}
+            </a>
+          </div>
           <a
             href={whatsappHref(
               siteConfig.contact.primaryPhone.e164,

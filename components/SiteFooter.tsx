@@ -26,19 +26,13 @@ export function SiteFooter() {
               Emergency Suzi cable and trailer electrical delivery. Based in{" "}
               {siteConfig.hub.displayLocation}. We deliver across Sydney metro and beyond.
             </p>
-            <div className="mt-4 space-y-2 text-sm">
+            <div className="mt-4 space-y-1 text-sm">
               <p>
-                <span className="block text-[10px] font-semibold uppercase tracking-wide text-foreground-muted">
-                  Primary phone
-                </span>
+                <span className="mr-2 text-foreground-muted">Phone</span>
                 <a href={telHref(siteConfig.contact.primaryPhone.e164)} className="font-semibold text-accent">
                   {siteConfig.contact.primaryPhone.display}
                 </a>
-              </p>
-              <p>
-                <span className="block text-[10px] font-semibold uppercase tracking-wide text-foreground-muted">
-                  Secondary phone
-                </span>
+                <span aria-hidden="true" className="mx-1 text-foreground-muted">/</span>
                 <a href={telHref(siteConfig.contact.secondaryPhone.e164)} className="font-semibold text-foreground">
                   {siteConfig.contact.secondaryPhone.display}
                 </a>

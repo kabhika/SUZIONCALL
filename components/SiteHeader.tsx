@@ -52,35 +52,33 @@ export function SiteHeader() {
             >
               WhatsApp
             </a>
-            <a
-              href={telHref(siteConfig.contact.primaryPhone.e164)}
-              className="liquid-glass-call tap-target inline-flex items-center justify-center rounded-full px-4 text-sm font-bold text-accent-foreground"
-            >
-              Call {siteConfig.contact.primaryPhone.display}
-            </a>
-            <a
-              href={telHref(siteConfig.contact.secondaryPhone.e164)}
-              className="hidden min-h-11 items-center text-[10px] font-semibold leading-tight text-foreground-muted transition hover:text-foreground sm:inline-flex lg:hidden xl:inline-flex"
-              aria-label={`Secondary phone ${siteConfig.contact.secondaryPhone.display}`}
-            >
-              Secondary: {siteConfig.contact.secondaryPhone.display}
-            </a>
+            <div className="liquid-glass-call tap-target inline-flex items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold text-accent-foreground">
+              <a href={telHref(siteConfig.contact.primaryPhone.e164)} className="whitespace-nowrap hover:underline">
+                Call {siteConfig.contact.primaryPhone.display}
+              </a>
+              <span aria-hidden="true">/</span>
+              <a href={telHref(siteConfig.contact.secondaryPhone.e164)} className="whitespace-nowrap hover:underline">
+                {siteConfig.contact.secondaryPhone.display}
+              </a>
+            </div>
           </div>
 
-          <div className="flex shrink-0 flex-col items-end gap-1 sm:hidden">
+          <div className="liquid-glass-call tap-target flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-2.5 py-1 text-[11px] font-bold leading-tight text-accent-foreground sm:hidden">
             <a
               href={telHref(siteConfig.contact.primaryPhone.e164)}
-              className="liquid-glass-call tap-target inline-flex items-center justify-center rounded-full px-3 text-xs font-bold text-accent-foreground"
+              className="whitespace-nowrap hover:underline"
             >
               Call {siteConfig.contact.primaryPhone.display}
             </a>
-            <a
-              href={telHref(siteConfig.contact.secondaryPhone.e164)}
-              className="inline-flex min-h-7 items-center pr-1 text-[10px] font-semibold leading-tight text-foreground-muted"
-              aria-label={`Secondary phone ${siteConfig.contact.secondaryPhone.display}`}
-            >
-              Secondary: {siteConfig.contact.secondaryPhone.display}
-            </a>
+            <span className="flex items-center gap-1">
+              <span aria-hidden="true">/</span>
+              <a
+                href={telHref(siteConfig.contact.secondaryPhone.e164)}
+                className="whitespace-nowrap hover:underline"
+              >
+                {siteConfig.contact.secondaryPhone.display}
+              </a>
+            </span>
           </div>
         </div>
       </div>

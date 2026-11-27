@@ -128,7 +128,8 @@ body {
 
 .liquid-glass-link:focus-visible,
 .liquid-glass-whatsapp:focus-visible,
-.liquid-glass-call:focus-visible {
+.liquid-glass-call:focus-visible,
+.liquid-glass-call a:focus-visible {
   outline: 2px solid var(--brand-amber);
   outline-offset: 3px;
 }
