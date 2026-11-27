@@ -13,59 +13,62 @@ const navLinks = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center">
-          {/* White wordmark in this file — header background must stay dark. */}
-          <Image
-            src={siteConfig.brand.assets.logoDarkBg600}
-            alt={siteConfig.brand.name}
-            width={600}
-            height={140}
-            priority
-            className="h-8 w-auto sm:h-10"
-          />
-        </Link>
+    <header className="sticky top-0 z-40 bg-[#07111e]/35 px-3 py-2 backdrop-blur-xl sm:px-6 sm:py-3">
+      <div className="liquid-glass-nav mx-auto max-w-6xl rounded-[1.65rem] p-2 sm:rounded-full sm:px-3 sm:py-2">
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <Link href="/" className="liquid-glass-brand flex shrink-0 items-center rounded-full px-2.5 py-1.5 sm:px-3">
+            {/* White wordmark; the tinted glass keeps it clear against any page. */}
+            <Image
+              src={siteConfig.brand.assets.logoDarkBg600}
+              alt={siteConfig.brand.name}
+              width={600}
+              height={140}
+              priority
+              className="h-7 w-auto sm:h-9"
+            />
+          </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-foreground-muted transition hover:text-foreground"
+          <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="liquid-glass-link inline-flex min-h-11 items-center rounded-full px-2.5 text-xs font-semibold text-foreground-muted sm:px-3 sm:text-[13px]"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-2 sm:flex">
+            <a
+              href={whatsappHref(
+                siteConfig.contact.whatsappE164,
+                siteConfig.whatsappMessageTemplate(siteConfig.brand.name)
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="liquid-glass-whatsapp tap-target inline-flex items-center justify-center rounded-full px-3.5 text-sm font-semibold text-foreground"
             >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+              WhatsApp
+            </a>
+            <a
+              href={telHref(siteConfig.contact.phoneE164)}
+              className="liquid-glass-call tap-target inline-flex items-center justify-center rounded-full px-4 text-sm font-bold text-accent-foreground"
+            >
+              Call {siteConfig.contact.phoneDisplay}
+            </a>
+          </div>
 
-        <div className="hidden items-center gap-2 sm:flex">
-          <a
-            href={whatsappHref(
-              siteConfig.contact.whatsappE164,
-              siteConfig.whatsappMessageTemplate(siteConfig.brand.name)
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tap-target flex items-center rounded-md border border-border-subtle px-4 py-2 text-sm font-semibold text-foreground transition hover:border-accent"
-          >
-            WhatsApp
-          </a>
           <a
             href={telHref(siteConfig.contact.phoneE164)}
-            className="tap-target flex items-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition hover:bg-accent-strong"
+            className="liquid-glass-call tap-target inline-flex shrink-0 items-center justify-center rounded-full px-4 text-sm font-bold text-accent-foreground sm:hidden"
           >
-            Call {siteConfig.contact.phoneDisplay}
+            Call Now
           </a>
         </div>
-
-        <a
-          href={telHref(siteConfig.contact.phoneE164)}
-          className="tap-target flex items-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground sm:hidden"
-        >
-          Call Now
-        </a>
       </div>
     </header>
   );
 }
+
