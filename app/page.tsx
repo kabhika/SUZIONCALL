@@ -41,22 +41,24 @@ export default function Home() {
     <div>
       <JsonLd data={serviceJsonLd} />
 
-      <section className="relative isolate flex min-h-[620px] items-center justify-center overflow-hidden border-b border-border-subtle bg-[#07111e] sm:min-h-[680px]">
-        <Image
-          src="/hero-twilight-highway.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[76%_center] sm:object-[62%_center]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#07111e]/25 via-[#07111e]/20 to-[#07111e]/65"
-        />
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 py-24 text-center sm:px-6">
+      <section className="relative border-b border-border-subtle bg-[#07111e]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#07111e]">
+          <Image
+            src="/hero-twilight-highway.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-contain object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#07111e]/25 via-[#07111e]/20 to-[#07111e]/75"
+          />
+        </div>
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 py-12 text-center sm:px-6 lg:absolute lg:inset-0 lg:justify-center lg:py-0">
           <span className="rounded-full border border-white/20 bg-[#081321]/45 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/90 shadow-lg sm:text-sm">
-            24/7 Emergency Suzi Cable Delivery � Sydney-Wide
+            24/7 Emergency Suzi Cable Delivery | Sydney-Wide
           </span>
           <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl">
             Suzi Cable Down? We Deliver the Fix to You.
