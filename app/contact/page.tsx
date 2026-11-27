@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EmergencyCTAGroup } from "@/components/EmergencyCTAGroup";
 import { BookingForm } from "@/components/BookingForm";
 import { siteConfig } from "@/site.config";
+import { telHref } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -26,8 +27,20 @@ export default function ContactPage() {
 
         <dl className="mt-8 grid gap-4 text-sm sm:grid-cols-2">
           <div>
-            <dt className="font-semibold text-foreground">Phone</dt>
-            <dd className="mt-1 text-foreground-muted">{siteConfig.contact.phoneDisplay}</dd>
+            <dt className="font-semibold text-foreground">Primary Phone</dt>
+            <dd className="mt-1 text-foreground-muted">
+              <a href={telHref(siteConfig.contact.primaryPhone.e164)} className="hover:text-accent">
+                {siteConfig.contact.primaryPhone.display}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">Secondary Phone</dt>
+            <dd className="mt-1 text-foreground-muted">
+              <a href={telHref(siteConfig.contact.secondaryPhone.e164)} className="hover:text-accent">
+                {siteConfig.contact.secondaryPhone.display}
+              </a>
+            </dd>
           </div>
           <div>
             <dt className="font-semibold text-foreground">Email</dt>
@@ -50,3 +63,4 @@ export default function ContactPage() {
     </div>
   );
 }
+

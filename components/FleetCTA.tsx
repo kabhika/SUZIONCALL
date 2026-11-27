@@ -23,7 +23,7 @@ export function FleetCTA() {
             Fleet Enquiry
           </Link>
           <a
-            href={telHref(siteConfig.contact.phoneE164)}
+            href={telHref(siteConfig.contact.primaryPhone.e164)}
             className="tap-target flex items-center rounded-md border border-border-subtle px-5 py-3 text-sm font-semibold text-foreground transition hover:border-accent"
           >
             Call Us
@@ -33,3 +33,4 @@ export function FleetCTA() {
     </section>
   );
 }
+

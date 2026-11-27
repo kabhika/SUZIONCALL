@@ -31,7 +31,7 @@ export default function Home() {
     provider: {
       "@type": "AutomotiveBusiness",
       name: siteConfig.brand.name,
-      telephone: siteConfig.contact.phoneE164,
+      telephone: siteConfig.contact.primaryPhone.e164,
     },
     areaServed: siteConfig.hub.areaServed,
     description:

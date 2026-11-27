@@ -51,7 +51,7 @@ export const metadata: Metadata = {
         url: "/og-default.png",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.brand.name} — Emergency Suzi Cable Delivery Sydney`,
+        alt: `${siteConfig.brand.name} - Emergency Suzi Cable Delivery Sydney`,
       },
     ],
   },
@@ -80,7 +80,7 @@ export default function RootLayout({
     logo: `${siteConfig.brand.url}${siteConfig.brand.assets.icon512}`,
     image: `${siteConfig.brand.url}${siteConfig.brand.assets.icon512}`,
     url: siteConfig.brand.url,
-    telephone: siteConfig.contact.phoneE164,
+    telephone: siteConfig.contact.primaryPhone.e164,
     areaServed: siteConfig.hub.areaServed.map((area) => ({
       "@type": "AdministrativeArea",
       name: area,
@@ -127,3 +127,4 @@ export default function RootLayout({
     </html>
   );
 }
+

@@ -43,7 +43,7 @@ export function SiteHeader() {
           <div className="hidden shrink-0 items-center gap-2 sm:flex">
             <a
               href={whatsappHref(
-                siteConfig.contact.whatsappE164,
+                siteConfig.contact.primaryPhone.e164,
                 siteConfig.whatsappMessageTemplate(siteConfig.brand.name)
               )}
               target="_blank"
@@ -53,19 +53,35 @@ export function SiteHeader() {
               WhatsApp
             </a>
             <a
-              href={telHref(siteConfig.contact.phoneE164)}
+              href={telHref(siteConfig.contact.primaryPhone.e164)}
               className="liquid-glass-call tap-target inline-flex items-center justify-center rounded-full px-4 text-sm font-bold text-accent-foreground"
             >
-              Call {siteConfig.contact.phoneDisplay}
+              Call {siteConfig.contact.primaryPhone.display}
+            </a>
+            <a
+              href={telHref(siteConfig.contact.secondaryPhone.e164)}
+              className="hidden min-h-11 items-center text-[10px] font-semibold leading-tight text-foreground-muted transition hover:text-foreground sm:inline-flex lg:hidden xl:inline-flex"
+              aria-label={`Secondary phone ${siteConfig.contact.secondaryPhone.display}`}
+            >
+              Secondary: {siteConfig.contact.secondaryPhone.display}
             </a>
           </div>
 
-          <a
-            href={telHref(siteConfig.contact.phoneE164)}
-            className="liquid-glass-call tap-target inline-flex shrink-0 items-center justify-center rounded-full px-4 text-sm font-bold text-accent-foreground sm:hidden"
-          >
-            Call Now
-          </a>
+          <div className="flex shrink-0 flex-col items-end gap-1 sm:hidden">
+            <a
+              href={telHref(siteConfig.contact.primaryPhone.e164)}
+              className="liquid-glass-call tap-target inline-flex items-center justify-center rounded-full px-3 text-xs font-bold text-accent-foreground"
+            >
+              Call {siteConfig.contact.primaryPhone.display}
+            </a>
+            <a
+              href={telHref(siteConfig.contact.secondaryPhone.e164)}
+              className="inline-flex min-h-7 items-center pr-1 text-[10px] font-semibold leading-tight text-foreground-muted"
+              aria-label={`Secondary phone ${siteConfig.contact.secondaryPhone.display}`}
+            >
+              Secondary: {siteConfig.contact.secondaryPhone.display}
+            </a>
+          </div>
         </div>
       </div>
     </header>

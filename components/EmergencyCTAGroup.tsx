@@ -17,18 +17,18 @@ export function EmergencyCTAGroup({ className, variant = "default", showBook = t
   return (
     <div className={cn("flex flex-col gap-3 sm:flex-row", className)}>
       <a
-        href={telHref(siteConfig.contact.phoneE164)}
+        href={telHref(siteConfig.contact.primaryPhone.e164)}
         onClick={() => trackEvent("cta_call_click")}
         className={cn(
           "tap-target flex items-center justify-center gap-2 rounded-md bg-accent px-6 font-semibold text-accent-foreground transition hover:bg-accent-strong",
           isCompact ? "py-2.5 text-sm" : "py-3.5 text-base"
         )}
       >
-        Call {siteConfig.contact.phoneDisplay}
+        Call {siteConfig.contact.primaryPhone.display}
       </a>
       <a
         href={whatsappHref(
-          siteConfig.contact.whatsappE164,
+          siteConfig.contact.primaryPhone.e164,
           siteConfig.whatsappMessageTemplate(siteConfig.brand.name)
         )}
         onClick={() => trackEvent("cta_whatsapp_click")}
@@ -55,3 +55,4 @@ export function EmergencyCTAGroup({ className, variant = "default", showBook = t
     </div>
   );
 }
+

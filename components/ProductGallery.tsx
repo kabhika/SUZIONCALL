@@ -35,7 +35,7 @@ export function ProductGallery() {
             <p className="text-xs uppercase tracking-widest text-accent">Unsure which one?</p>
             <h3 className="mt-3 text-xl font-semibold">Send a photo. We'll help match it.</h3>
             <p className="mt-3 text-sm text-foreground-muted">Show both connector ends and tell us your truck or trailer details. We'll check the connection, voltage and length with you.</p>
-            <a href={`https://wa.me/${siteConfig.contact.whatsappE164}?text=${message}`} target="_blank" rel="noopener noreferrer" className="tap-target mt-6 inline-flex items-center justify-center rounded-md bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground">Match my cable on WhatsApp</a>
+          <a href={`https://wa.me/${siteConfig.contact.primaryPhone.e164.replace(/[^0-9]/g, "")}?text=${message}`} target="_blank" rel="noopener noreferrer" className="tap-target mt-6 inline-flex items-center justify-center rounded-md bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground">Match my cable on WhatsApp</a>
           </div>
         </div>
         <p className="mt-5 text-xs text-foreground-muted">Vehicle types are a guide, not a fitment guarantee. We confirm connector type, pin layout, voltage, length and availability before dispatch. Stock images are AI-enhanced; select one to view the original photo. Other images illustrate cable categories, not exact makes or models.</p>

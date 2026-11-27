@@ -93,14 +93,14 @@ export function BookingForm() {
         <p className="mt-2 text-foreground-muted">We will call you shortly.</p>
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:flex-row">
           <a
-            href={telHref(siteConfig.contact.phoneE164)}
+            href={telHref(siteConfig.contact.primaryPhone.e164)}
             className="tap-target flex flex-1 items-center justify-center rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground"
           >
-            Call {siteConfig.contact.phoneDisplay}
+            Call {siteConfig.contact.primaryPhone.display}
           </a>
           <a
             href={whatsappHref(
-              siteConfig.contact.whatsappE164,
+              siteConfig.contact.primaryPhone.e164,
               siteConfig.whatsappMessageTemplate(siteConfig.brand.name)
             )}
             target="_blank"
@@ -124,7 +124,7 @@ export function BookingForm() {
 
   return (
     <form ref={formRef} action={formAction} onFocus={handleStart} className="relative space-y-5">
-      {/* Honeypot — leave empty. Off-screen (not display:none) so bots still fill it; aria-hidden keeps screen readers from announcing it. */}
+      {/* Honeypot - leave empty. Off-screen (not display:none) so bots still fill it; aria-hidden keeps screen readers from announcing it. */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="company">Company</label>
         <input
@@ -200,7 +200,7 @@ export function BookingForm() {
           </button>
         </div>
         {geoStatus === "done" && (
-          <p className="mt-1 text-xs text-success">Location captured — add a description above too.</p>
+          <p className="mt-1 text-xs text-success">Location captured - add a description above too.</p>
         )}
         {geoStatus === "error" && (
           <p className="mt-1 text-xs text-foreground-muted">
@@ -340,3 +340,4 @@ export function BookingForm() {
     </form>
   );
 }
+

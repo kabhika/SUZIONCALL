@@ -11,7 +11,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            {/* White wordmark in this file — footer background must stay dark. */}
+            {/* White wordmark in this file - footer background must stay dark. */}
             <Image
               src={siteConfig.brand.assets.logoDarkBg600}
               alt={siteConfig.brand.name}
@@ -26,10 +26,21 @@ export function SiteFooter() {
               Emergency Suzi cable and trailer electrical delivery. Based in{" "}
               {siteConfig.hub.displayLocation}. We deliver across Sydney metro and beyond.
             </p>
-            <div className="mt-4 space-y-1 text-sm">
+            <div className="mt-4 space-y-2 text-sm">
               <p>
-                <a href={telHref(siteConfig.contact.phoneE164)} className="font-semibold text-accent">
-                  {siteConfig.contact.phoneDisplay}
+                <span className="block text-[10px] font-semibold uppercase tracking-wide text-foreground-muted">
+                  Primary phone
+                </span>
+                <a href={telHref(siteConfig.contact.primaryPhone.e164)} className="font-semibold text-accent">
+                  {siteConfig.contact.primaryPhone.display}
+                </a>
+              </p>
+              <p>
+                <span className="block text-[10px] font-semibold uppercase tracking-wide text-foreground-muted">
+                  Secondary phone
+                </span>
+                <a href={telHref(siteConfig.contact.secondaryPhone.e164)} className="font-semibold text-foreground">
+                  {siteConfig.contact.secondaryPhone.display}
                 </a>
               </p>
               <p className="text-foreground-muted">{siteConfig.contact.email}</p>
@@ -127,3 +138,4 @@ export function SiteFooter() {
     </footer>
   );
 }
+

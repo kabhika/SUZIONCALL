@@ -1,5 +1,5 @@
 // Single source of truth for brand, contact, and business data.
-// Update phone/WhatsApp/hours/areas here — every page reads from this file.
+// Update phone/WhatsApp/hours/areas here - every page reads from this file.
 
 export type CableCategory = {
   slug: string;
@@ -38,10 +38,10 @@ export const siteConfig = {
     abn: "51690335034",
     locale: "en-AU",
     assets: {
-      // Full lockup has a white wordmark — dark backgrounds ONLY.
+      // Full lockup has a white wordmark - dark backgrounds ONLY.
       logoDarkBg: "/brand/logo-dark-bg.png",
       logoDarkBg600: "/brand/logo-dark-bg-600w.png",
-      // Standalone shield icon — safe on light or dark backgrounds.
+      // Standalone shield icon - safe on light or dark backgrounds.
       icon: "/brand/icon.png",
       icon512: "/brand/icon-512.png",
       icon192: "/brand/icon-192.png",
@@ -49,12 +49,17 @@ export const siteConfig = {
     },
   },
   contact: {
-    phoneDisplay: "0467 604 791",
-    phoneE164: "+61467604791",
-    whatsappE164: "61467604791",
+    primaryPhone: {
+      display: "0430 825 007",
+      e164: "+61430825007",
+    },
+    secondaryPhone: {
+      display: "0467 604 791",
+      e164: "+61467604791",
+    },
     email: "info@suzioncall.com.au",
   },
-  // TODO: confirm live hours before publishing — do not claim 24/7 unless true.
+  // TODO: confirm live hours before publishing - do not claim 24/7 unless true.
   hours: {
     display: "Call for current dispatch hours",
     note: "TODO: confirm phone line hours and dispatch hours with operator",
@@ -77,7 +82,7 @@ export const deliveryTiers: DeliveryTier[] = [
     name: "Emergency Hotshot",
     description:
       "Direct point-to-point courier dispatched to your breakdown location. Our fastest option, priced by distance and urgency.",
-    typicalWindow: "Typically fastest — priced by distance and urgency",
+    typicalWindow: "Typically fastest - priced by distance and urgency",
     bestFor: "Stranded now, blocking a route, or under time pressure",
   },
   {
@@ -223,7 +228,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "What is a Suzi cable?",
     answer:
-      "A Suzi cable (also called a suzie coil or spiral trailer cable) is the coiled electrical cable that connects a towing vehicle to a trailer, caravan, or horse float. It carries power for marker lights, indicators, brake lights, and — on heavier trailers — electronic braking (EBS) and breakaway signals.",
+      "A Suzi cable (also called a suzie coil or spiral trailer cable) is the coiled electrical cable that connects a towing vehicle to a trailer, caravan, or horse float. It carries power for marker lights, indicators, brake lights, and - on heavier trailers - electronic braking (EBS) and breakaway signals.",
   },
   {
     question: "How fast can you get a cable to me?",
@@ -233,7 +238,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "Do you cover areas outside Sydney metro?",
     answer:
-      "Sydney metro is our home base and fastest coverage zone. Outside metro is accepted case by case and priced by distance — call us and if we can get a cable to you, we will.",
+      "Sydney metro is our home base and fastest coverage zone. Outside metro is accepted case by case and priced by distance - call us and if we can get a cable to you, we will.",
   },
   {
     question: "Can you install the cable, not just deliver it?",
@@ -251,3 +256,4 @@ export const faqs: { question: string; answer: string }[] = [
       "Yes. We supply standard and wholesale restock orders for workshops, dealers, and fleet accounts, in addition to emergency roadside delivery.",
   },
 ];
+
