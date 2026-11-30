@@ -8,7 +8,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-border-subtle bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-[90rem] px-4 py-12 sm:px-6 lg:px-12 xl:px-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             {/* White wordmark in this file — footer background must stay dark. */}

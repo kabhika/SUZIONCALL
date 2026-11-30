@@ -5,7 +5,7 @@ import { telHref } from "@/lib/utils";
 export function FleetCTA() {
   return (
     <section className="border-y border-border-subtle bg-surface-raised">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-14 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="mx-auto flex max-w-[90rem] flex-col items-start gap-4 px-4 py-14 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-12 xl:px-16">
         <div>
           <h2 className="text-xl font-bold text-foreground sm:text-2xl">
             Run a Fleet? Set Up a Depot Account.

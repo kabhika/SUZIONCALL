@@ -2,7 +2,7 @@ import { cableCategories } from "@/site.config";
 
 export function CableTypesGrid() {
   return (
-    <section aria-labelledby="cable-types-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section aria-labelledby="cable-types-heading" className="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-12 xl:px-16">
       <h2 id="cable-types-heading" className="text-2xl font-bold text-foreground sm:text-3xl">
         What We Supply
       </h2>

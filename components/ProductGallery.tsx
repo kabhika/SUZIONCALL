@@ -8,7 +8,7 @@ import { telHref } from "@/lib/utils";
 export function ProductGallery() {
   return (
     <section id="cable-gallery" aria-labelledby="gallery-heading" className="scroll-mt-24 border-y border-border-subtle bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-12 xl:px-16">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">Find your connection</p>
         <h2 id="gallery-heading" className="mt-3 text-2xl font-bold sm:text-3xl">A cable for the journey ahead.</h2>
         <p className="mt-3 max-w-2xl text-foreground-muted">From prime movers and semi-trailers to caravans, camper trailers and horse floats. Explore the connections below, then send us your plug photos for the right match.</p>

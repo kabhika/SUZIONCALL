@@ -25,7 +25,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-it-works-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section aria-labelledby="how-it-works-heading" className="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-12 xl:px-16">
       <h2 id="how-it-works-heading" className="text-2xl font-bold text-foreground sm:text-3xl">
         How It Works
       </h2>
@@ -37,7 +37,7 @@ export function HowItWorks() {
         {steps.map((step) => (
           <li
             key={step.number}
-            className="rounded-lg border border-border-subtle bg-surface p-6"
+            className="premium-step rounded-2xl p-6"
           >
             <span className="text-3xl font-bold text-accent">{step.number}</span>
             <h3 className="mt-3 text-lg font-semibold text-foreground">{step.title}</h3>

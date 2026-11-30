@@ -3,7 +3,7 @@ import { siteConfig, areaPages } from "@/site.config";
 
 export function ServiceCoverage() {
   return (
-    <section aria-labelledby="coverage-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section aria-labelledby="coverage-heading" className="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-12 xl:px-16">
       <h2 id="coverage-heading" className="text-2xl font-bold text-foreground sm:text-3xl">
         Coverage
       </h2>

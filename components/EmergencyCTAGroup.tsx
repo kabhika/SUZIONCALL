@@ -20,7 +20,7 @@ export function EmergencyCTAGroup({ className, variant = "default", showBook = t
         href={telHref(siteConfig.contact.phoneE164)}
         onClick={() => trackEvent("cta_call_click")}
         className={cn(
-          "tap-target flex items-center justify-center rounded-md bg-accent px-6 font-bold text-accent-foreground transition hover:bg-accent-strong",
+          "tap-target flex items-center justify-center rounded-xl bg-accent px-6 font-bold text-accent-foreground transition hover:bg-accent-strong",
           isCompact ? "py-2.5 text-sm" : "py-4 text-base"
         )}
       >
@@ -39,7 +39,7 @@ export function EmergencyCTAGroup({ className, variant = "default", showBook = t
         <Link
           href="/book"
           className={cn(
-            "tap-target flex items-center justify-center gap-2 rounded-md border border-border-subtle px-6 font-semibold text-foreground-muted transition hover:border-accent hover:text-foreground",
+            "tap-target flex items-center justify-center gap-2 rounded-xl border border-border-subtle px-6 font-semibold text-foreground-muted transition hover:border-accent hover:text-foreground",
             isCompact ? "py-2.5 text-sm" : "py-3.5 text-base"
           )}
         >

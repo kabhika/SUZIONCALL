@@ -244,3 +244,5 @@ html[data-scroll-reveal-motion="true"] [data-scroll-stagger] > [data-scroll-reve
   }
 }
 
+
+.premium-step { border: 1px solid rgba(170,190,213,.16); background: linear-gradient(145deg, #1a2634, #101821 72%); box-shadow: 0 14px 35px rgba(0,0,0,.15), inset 0 1px 0 rgba(255,255,255,.06); }

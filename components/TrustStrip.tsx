@@ -19,7 +19,7 @@ const points = [
 
 export function TrustStrip() {
   return (
-    <section aria-label="Why choose us" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section aria-label="Why choose us" className="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-12 xl:px-16">
       <div data-scroll-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {points.map((point) => (
           <div key={point.title} className="border-l-2 border-accent pl-4">
