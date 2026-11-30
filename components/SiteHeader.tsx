@@ -14,50 +14,65 @@ const navLinks = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center">
-          {/* White wordmark in this file — header background must stay dark. */}
-          <Image
-            src={siteConfig.brand.assets.logoDarkBg600}
-            alt={siteConfig.brand.name}
-            width={600}
-            height={140}
-            priority
-            className="h-8 w-auto sm:h-10"
-          />
-        </Link>
+    <header className="sticky top-0 z-40 bg-[#07111e]/35 px-3 py-2 backdrop-blur-xl sm:px-6 sm:py-3">
+      <div className="liquid-glass-nav mx-auto max-w-6xl rounded-[1.65rem] p-2 sm:rounded-full sm:px-3 sm:py-2">
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <Link href="/" className="liquid-glass-brand flex shrink-0 items-center rounded-full px-2.5 py-1.5 sm:px-3">
+            {/* White wordmark; the tinted glass keeps it clear against any page. */}
+            <Image
+              src={siteConfig.brand.assets.logoDarkBg600}
+              alt={siteConfig.brand.name}
+              width={600}
+              height={140}
+              priority
+              className="h-7 w-auto sm:h-9"
+            />
+          </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-foreground-muted transition hover:text-foreground"
+          <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="liquid-glass-link inline-flex min-h-11 items-center rounded-full px-2.5 text-xs font-semibold text-foreground-muted sm:px-3 sm:text-[13px]"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-2 sm:flex">
+            <div className="liquid-glass-call tap-target inline-flex items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold text-accent-foreground">
+              <a href={telHref(siteConfig.contact.phoneE164)} className="whitespace-nowrap hover:underline">
+                Call {siteConfig.contact.phoneDisplay}
+              </a>
+              <span aria-hidden="true">/</span>
+              <a href={telHref(siteConfig.contact.phoneSecondaryE164)} className="whitespace-nowrap hover:underline">
+                {siteConfig.contact.phoneSecondaryDisplay}
+              </a>
+            </div>
+          </div>
+
+          <div className="liquid-glass-call tap-target flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-2.5 py-1 text-[11px] font-bold leading-tight text-accent-foreground sm:hidden">
+            <a
+              href={telHref(siteConfig.contact.phoneE164)}
+              className="whitespace-nowrap hover:underline"
             >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-2 sm:flex">
-          <a
-            href={telHref(siteConfig.contact.phoneE164)}
-            className="tap-target flex items-center justify-center rounded-md bg-accent px-4 py-2.5 text-base font-bold text-accent-foreground transition hover:bg-accent-strong"
-          >
-            <span className="whitespace-nowrap text-lg font-extrabold tracking-tight">
-              Call {siteConfig.contact.phonesInlineDisplay}
+              Call {siteConfig.contact.phoneDisplay}
+            </a>
+            <span className="flex items-center gap-1">
+              <span aria-hidden="true">/</span>
+              <a
+                href={telHref(siteConfig.contact.phoneSecondaryE164)}
+                className="whitespace-nowrap hover:underline"
+              >
+                {siteConfig.contact.phoneSecondaryDisplay}
+              </a>
             </span>
-          </a>
+          </div>
         </div>
-
-        <a
-          href={telHref(siteConfig.contact.phoneE164)}
-          className="tap-target flex items-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground sm:hidden"
-        >
-          Call Now
-        </a>
       </div>
     </header>
   );
 }
+

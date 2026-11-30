@@ -9,10 +9,10 @@ export function DeliveryTiers() {
         </h2>
         <p className="mt-2 max-w-2xl text-foreground-muted">
           We match the courier tier to how urgent your breakdown is. Exact timing depends on
-          location and stock — call us and we will tell you what is realistic.
+          location and stock - call us and we will tell you what is realistic.
         </p>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-scroll-stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {deliveryTiers.map((tier) => (
             <div key={tier.slug} className="flex flex-col rounded-lg border border-border-subtle bg-surface-raised p-6">
               <h3 className="text-base font-semibold text-foreground">{tier.name}</h3>
@@ -28,3 +28,4 @@ export function DeliveryTiers() {
     </section>
   );
 }
+
