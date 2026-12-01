@@ -31,6 +31,16 @@ type Frontmatter = {
  * `tags` is a comma-separated list. Keeps the content pipeline dependency-free
  * apart from marked.
  */
+function stripQuotes(value: string): string {
+  // The content files wrap values in double quotes (YAML habit). Strip one
+  // matching pair so titles, descriptions and categories render bare — without
+  // this every post's <title>, snippet and headline carried literal quotes.
+  if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
+    return value.slice(1, -1);
+  }
+  return value;
+}
+
 function parseFrontmatter(raw: string): { data: Frontmatter; body: string } {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw);
   if (!match) throw new Error("Blog post missing --- frontmatter block");
@@ -41,7 +51,7 @@ function parseFrontmatter(raw: string): { data: Frontmatter; body: string } {
     if (!line.trim() || line.trim().startsWith("#")) continue;
     const idx = line.indexOf(":");
     if (idx === -1) continue;
-    map.set(line.slice(0, idx).trim(), line.slice(idx + 1).trim());
+    map.set(line.slice(0, idx).trim(), stripQuotes(line.slice(idx + 1).trim()));
   }
 
   const title = map.get("title");
